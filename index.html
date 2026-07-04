@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vino Elegante — Винный магазин</title>
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+
+<body>
+  <div class="age-modal" id="ageModal">
+    <div class="age-modal-content">
+      <div class="wine-icon">🍷</div>
+      <h2>Добро пожаловать</h2>
+      <p>Подтвердите, что вам исполнилось 18 лет</p>
+      <div class="age-buttons">
+        <button class="age-btn yes" onclick="confirmAge(true)">Да, мне есть 18</button>
+        <button class="age-btn no" onclick="confirmAge(false)">Нет, мне нет 18</button>
+      </div>
+    </div>
+  </div>
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <h1>Vino</h1>
+      <span>Elegante</span>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="#home" class="active" onclick="setActive(this)"><span class="nav-icon">🏠</span>Главная</a></li>
+      <li><a href="#about" onclick="setActive(this)"><span class="nav-icon">🍇</span>О вине</a></li>
+      <li><a href="#offers" onclick="setActive(this)"><span class="nav-icon">🎁</span>Акции</a></li>
+      <li><a href="#collection" onclick="setActive(this)"><span class="nav-icon">🍾</span>Коллекция</a></li>
+      <li><a href="#reviews" onclick="setActive(this)"><span class="nav-icon">⭐</span>Отзывы</a></li>
+      <li><a href="#delivery" onclick="setActive(this)"><span class="nav-icon">🚚</span>Доставка</a></li>
+      <li><a href="#discussion" onclick="setActive(this)"><span class="nav-icon">💬</span>Дискуссия</a></li>
+      <li><a href="#contact" onclick="setActive(this)"><span class="nav-icon"></span>Обратная связь</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <p>© 2024 Vino Elegante</p>
+    </div>
+  </nav>
+  <div class="action-buttons">
+    <div class="action-btn" id="wishlistBtn" onclick="toggleWishlist()">
+      <span class="btn-icon">❤️</span>
+      <span class="action-badge hidden" id="wishlistBadge">0</span>
+    </div>
+    <div class="action-btn" id="cartBtn" onclick="toggleCart()">
+      <span class="btn-icon">🛒</span>
+      <span class="action-badge hidden" id="cartBadge">0</span>
+    </div>
+  </div>
+  <div class="side-panel" id="cartPanel">
+    <div class="panel-header">
+      <h3>Корзина</h3>
+      <button class="panel-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items-container" id="cartItemsContainer">
+      <div class="empty-state" id="cartEmpty">
+        <div class="empty-icon">🛒</div>
+        <p>Корзина пуста</p>
+      </div>
+    </div>
+    <div class="promo-section" id="promoSection" style="display:none;">
+      <label style="color: var(--gold); font-size: 0.9rem;">Промокод</label>
+      <div class="promo-input-group">
+        <input type="text" class="promo-input" id="promoInput" placeholder="Введите промокод">
+        <button class="promo-btn" onclick="applyPromo()">Применить</button>
+      </div>
+    </div>
+    <div class="cart-total" id="cartTotal" style="display:none;">
+      <span>Итого:</span>
+      <strong id="totalPrice">0 ₽</strong>
+    </div>
+    <button class="cart-checkout" id="checkoutBtn" style="display:none;" onclick="checkout()">Оформить заказ</button>
+  </div>
+  <div class="side-panel" id="wishlistPanel">
+    <div class="panel-header">
+      <h3>Избранное</h3>
+      <button class="panel-close" onclick="toggleWishlist()">✕</button>
+    </div>
+    <div class="wishlist-items-container" id="wishlistItemsContainer">
+      <div class="empty-state" id="wishlistEmpty">
+        <div class="empty-icon">❤️</div>
+        <p>Список избранного пуст</p>
+      </div>
+    </div>
+    <button class="wishlist-checkout" id="wishlistCheckoutBtn" style="display:none;"
+      onclick="moveAllToCart()">Переместить в корзину</button>
+  </div>
+  <div class="product-modal" id="productModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+      <div class="modal-body" id="modalBody">
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
+  <div class="notification" id="notification"></div>
+  <main class="main-content">
+
+    <section class="section hero" id="home">
+      <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+      <div class="hero-content">
+        <span class="hero-subtitle">Премиальные вина мира</span>
+        <h1 class="hero-title">Искусство<br><span class="highlight">виноделия</span></h1>
+        <p class="hero-description">Откройте для себя коллекцию изысканных вин со всего мира. Каждая бутылка — это
+          история, рассказанная через вкус, аромат и традиции.</p>
+        <a href="#collection" class="hero-btn">Смотреть коллекцию</a>
+      </div>
+      <img src="assets/images/2.jpg" alt="Wine" class="hero-floating-bottle">
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-header reveal">
+        <span class="label">Наша история</span>
+        <h2>О вине</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-image reveal">
+          <img src="assets/images/1.jpg" alt="Vineyard">
+        </div>
+        <div class="about-text reveal">
+          <h3>Традиции с 1892 года</h3>
+          <p>Наш винный дом объединяет лучшие виноградники мира. Мы тщательно отбираем каждое вино, чтобы предложить вам
+            только самое лучшее.</p>
+          <p>От классических французских бордо до элегантных итальянских кьянти — наша коллекция удовлетворит самый
+            изысканный вкус.</p>
+          <div class="about-stats">
+            <div class="stat-item"><span class="number">130+</span><span class="label">Лет опыта</span></div>
+            <div class="stat-item"><span class="number">500+</span><span class="label">Наименований</span></div>
+            <div class="stat-item"><span class="number">45</span><span class="label">Стран</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section special-offers" id="offers">
+      <div class="section-header reveal">
+        <span class="label">Специальные предложения</span>
+        <h2>Акции</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="offers-grid">
+        <div class="offer-card reveal">
+          <span class="offer-badge">-20%</span>
+          <div class="offer-icon">🍷</div>
+          <h3>Красные вина Бордо</h3>
+          <p>Коллекция премиальных красных вин из региона Бордо со скидкой 20%</p>
+          <div class="offer-price">
+            <span class="old-price">от 10 000 ₽</span>
+            <span class="new-price">от 8 000 ₽</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="scrollToCollection()">Смотреть коллекцию</button>
+        </div>
+        <div class="offer-card reveal">
+          <span class="offer-badge">-15%</span>
+          <div class="offer-icon">🥂</div>
+          <h3>Игристые вина</h3>
+          <p>Лучшие шампанские и просекко для особых случаев</p>
+          <div class="offer-price">
+            <span class="old-price">от 7 000 ₽</span>
+            <span class="new-price">от 5 950 ₽</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="scrollToCollection()">Смотреть коллекцию</button>
+        </div>
+        <div class="offer-card reveal">
+          <span class="offer-badge">Подарок</span>
+          <div class="offer-icon">🎁</div>
+          <h3>Подарочные наборы</h3>
+          <p>При покупке от 15 000 ₽ — подарочная упаковка и бокалы в подарок</p>
+          <div class="offer-price">
+            <span class="new-price">от 15 000 ₽</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="scrollToCollection()">Выбрать набор</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collection" id="collection">
+      <div class="section-header reveal">
+        <span class="label">Наш ассортимент</span>
+        <h2>Коллекция</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="filters-container reveal">
+        <div class="filters-header">
+          <h3>🔍 Фильтры и поиск</h3>
+          <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск по названию..."
+              oninput="filterWines()">
+            <span class="search-icon">🔍</span>
+          </div>
+        </div>
+        <div class="filter-groups">
+          <div class="filter-group">
+            <label>Тип вина</label>
+            <select id="typeFilter" onchange="filterWines()">
+              <option value="all">Все типы</option>
+              <option value="red">🍷 Красное</option>
+              <option value="white">🥂 Белое</option>
+              <option value="rose">🌸 Розе</option>
+              <option value="sparkling">✨ Игристое</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Страна</label>
+            <select id="countryFilter" onchange="filterWines()">
+              <option value="all">Все страны</option>
+              <option value="france">🇫🇷 Франция</option>
+              <option value="italy">🇮🇹 Италия</option>
+              <option value="germany">🇩🇪 Германия</option>
+              <option value="spain">🇪🇸 Испания</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Сортировка</label>
+            <select id="sortFilter" onchange="filterWines()">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Цена: по возрастанию</option>
+              <option value="price-desc">Цена: по убыванию</option>
+              <option value="name">По названию</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="collection-grid" id="collectionGrid">
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="section-header reveal">
+        <span class="label">Что говорят клиенты</span>
+        <h2>Отзывы</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-header">
+            <div class="review-avatar">А</div>
+            <div class="review-info">
+              <h4>Александр Петров</h4>
+              <div class="review-rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <p class="review-text">"Превосходный выбор вин! Консультанты помогли подобрать идеальное вино для юбилея.
+            Château Margaux 2018 просто великолепно!"</p>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-header">
+            <div class="review-avatar">М</div>
+            <div class="review-info">
+              <h4>Мария Иванова</h4>
+              <div class="review-rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <p class="review-text">"Заказываю здесь уже третий раз. Быстрая доставка, отличная упаковка, вина всегда в
+            идеальном состоянии. Рекомендую!"</p>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-header">
+            <div class="review-avatar">Д</div>
+            <div class="review-info">
+              <h4>Дмитрий Сидоров</h4>
+              <div class="review-rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <p class="review-text">"Нашел здесь редкие итальянские вина, которые не смог найти в других местах. Цены
+            адекватные, сервис на высоте!"</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section delivery" id="delivery">
+      <div class="section-header reveal">
+        <span class="label">Условия</span>
+        <h2>Доставка и оплата</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="delivery-grid">
+        <div class="delivery-card reveal">
+          <div class="delivery-icon">🚚</div>
+          <h3>Быстрая доставка</h3>
+          <p>Доставка по Москве в день заказа. По России — от 2 до 5 дней. Бесплатно при заказе от 10 000 ₽</p>
+        </div>
+        <div class="delivery-card reveal">
+          <div class="delivery-icon">💳</div>
+          <h3>Удобная оплата</h3>
+          <p>Оплата картой, наличными при получении или онлайн. Поддержка всех major платежных систем</p>
+        </div>
+        <div class="delivery-card reveal">
+          <div class="delivery-icon">📦</div>
+          <h3>Безопасная упаковка</h3>
+          <p>Специальная термоупаковка для сохранения температуры вина. Гарантия целостности при доставке</p>
+        </div>
+        <div class="delivery-card reveal">
+          <div class="delivery-icon">↩️</div>
+          <h3>Возврат и обмен</h3>
+          <p>14 дней на возврат без объяснения причин. Полный возврат средств в течение 3 рабочих дней</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section discussion" id="discussion">
+      <div class="section-header reveal">
+        <span class="label">Сообщество ценителей</span>
+        <h2>Дискуссия</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="discussion-container">
+        <div class="discussion-form reveal">
+          <h3>💬 Поделитесь мнением</h3>
+          <div class="discussion-input-row">
+            <div class="form-group">
+              <label>Ваше имя</label>
+              <input type="text" id="discName" placeholder="Как вас зовут?">
+            </div>
+            <div class="form-group">
+              <label>Тема обсуждения</label>
+              <select id="discTopic">
+                <option value="Красное вино">🍷 Красное вино</option>
+                <option value="Белое вино">🥂 Белое вино</option>
+                <option value="Розе">🌸 Розе</option>
+                <option value="Шампанское">✨ Шампанское</option>
+                <option value="Гастропары">🍽️ Гастропары</option>
+                <option value="Хранение">🏺 Хранение и подача</option>
+                <option value="Другое">✨ Другое</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ваше сообщение</label>
+            <textarea id="discMessage" placeholder="Расскажите о вашем любимом вине..."></textarea>
+          </div>
+          <button class="discussion-submit" onclick="addDiscussion()">Опубликовать</button>
+        </div>
+        <div class="discussion-list" id="discussionList"></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-header reveal">
+        <span class="label">Свяжитесь с нами</span>
+        <h2>Обратная связь</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Мы всегда на связи</h3>
+          <p>Есть вопросы о наших винах? Хотите получить рекомендацию сомелье? Напишите нам!</p>
+          <ul class="contact-details">
+            <li><span class="detail-icon">📍</span><span>ул. Винная, 42, Москва</span></li>
+            <li><span class="detail-icon">📞</span><span>+7 (495) 123-45-67</span></li>
+            <li><span class="detail-icon">✉️</span><span>info@vino-elegante.ru</span></li>
+            <li><span class="detail-icon">🕐</span><span>Пн-Вс: 10:00 — 22:00</span></li>
+          </ul>
+        </div>
+        <div class="contact-form reveal">
+          <form onsubmit="submitForm(event)">
+            <div class="form-group"><label>Ваше имя</label><input type="text" placeholder="Введите имя" required></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+            <div class="form-group"><label>Сообщение</label><textarea placeholder="Ваш вопрос..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Отправить сообщение</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/scripts/script.js"></script>
+</body>
+
+</html>
